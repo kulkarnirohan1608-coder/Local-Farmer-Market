@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}My Orders | Local Farmer Market Information System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">My Produce Reservations</h1>
+    <p class="text-muted mb-0">View your demo receipts and farmer contact details</p>
+  </div>
+  <a href="{{ url_for('buy_products') }}" class="btn btn-lfmis">Browse More Produce</a>
+</div>
+
+<div class="card-lfmis p-4">
+  {% if orders %}
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Receipt ID</th>
+          <th>Produce</th>
+          <th>Farmer</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Delivery / Payment</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td class="fw-bold text-lfmis-primary">{{ o.receipt_code }}</td>
+          <td>{{ o.product_name }} <div class="small text-muted">{{ o.village }}</div></td>
+          <td>
+            {{ o.farmer_name }}
+            <div>
+              <a href="tel:+91{{ o.farmer_phone }}" class="small text-decoration-none">
+                <i class="bi bi-telephone"></i> {{ o.farmer_phone }}
+              </a>
+            </div>
+          </td>
+          <td>{{ o.quantity_ordered }} {{ o.unit }}</td>
+          <td class="fw-bold">₹{{ "%.2f"|format(o.total_amount) }}</td>
+          <td class="small">
+            <div>{{ o.delivery_mode|replace('_', ' ')|title }}</div>
+            <div class="text-muted">{{ o.payment_method|replace('_', ' ')|upper }}</div>
+          </td>
+          <td>
+            <span class="badge bg-success-subtle text-success border border-success-subtle">{{ o.order_status|title }}</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted mb-0">You have not placed any reservations yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Register | Local Farmer Market Information System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card-lfmis p-4 p-md-5">
+      <h1 class="h3 fw-bold mb-1">Create Your LFMIS Account</h1>
+      <p class="text-muted mb-4">Join Haliyal's direct farm-to-home agricultural marketplace</p>
+
+      <form method="POST" action="{{ url_for('register') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <!-- Role Selector Cards -->
+        <label class="form-label fw-semibold mb-2">I want to register as:</label>
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <label class="role-card w-100 d-block selected" data-role="farmer">
+              <input type="radio" name="role" value="farmer" class="form-check-input me-2" checked>
+              <div class="fw-bold"><i class="bi bi-sprout text-lfmis-primary me-1"></i> Farmer</div>
+              <small class="text-muted">Sell harvest &amp; receive direct calls</small>
+            </label>
+          </div>
+          <div class="col-6">
+            <label class="role-card w-100 d-block" data-role="customer">
+              <input type="radio" name="role" value="customer" class="form-check-input me-2">
+              <div class="fw-bold"><i class="bi bi-bag-heart text-lfmis-primary me-1"></i> Customer</div>
+              <small class="text-muted">Buy fresh produce &amp; reserve stock</small>
+            </label>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="full_name" class="form-label fw-semibold">Full Name *</label>
+            <input type="text" class="form-control" id="full_name" name="full_name" placeholder="e.g. Basavaraj Patil" required>
+          </div>
+          <div class="col-md-6">
+            <label for="phone" class="form-label fw-semibold">10-Digit Mobile Number *</label>
+            <input type="tel" class="form-control" id="phone" name="phone" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="98450XXXXX" required>
+          </div>
+          <div class="col-md-6">
+            <label for="village" class="form-label fw-semibold">Village / Town *</label>
+            <input type="text" class="form-control" id="village" name="village" list="villageOptions" placeholder="e.g. Haliyal" required>
+            <datalist id="villageOptions">
+              {% for v in local_villages %}
+              <option value="{{ v }}">
+              {% endfor %}
+            </datalist>
+          </div>
+          <div class="col-md-6">
+            <label for="district" class="form-label fw-semibold">District</label>
+            <input type="text" class="form-control" id="district" name="district" value="Uttara Kannada">
+          </div>
+          <div class="col-md-6">
+            <label for="password" class="form-label fw-semibold">Password (min 6 chars) *</label>
+            <input type="password" class="form-control" id="password" name="password" minlength="6" required>
+          </div>
+          <div class="col-md-6" id="upiFieldWrapper">
+            <label for="upi_id" class="form-label fw-semibold">UPI ID (Optional for Farmers)</label>
+            <input type="text" class="form-control" id="upi_id" name="upi_id" placeholder="e.g. farmer@upi">
+          </div>
+        </div>
+
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-lfmis btn-lg">
+            <i class="bi bi-person-check-fill me-2"></i> Create Account
+          </button>
+        </div>
+      </form>
+
+      <div class="text-center mt-4">
+        <span class="text-muted">Already registered?</span>
+        <a href="{{ url_for('login') }}" class="fw-semibold text-lfmis-primary text-decoration-none ms-1">Login here</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}APMC Market Prices | Local Farmer Market Information System{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Local APMC &amp; Mandi Market Prices</h1>
+    <p class="text-muted mb-0">Daily benchmark rates across Haliyal, Dharwad, Hubballi &amp; Yellapur</p>
+  </div>
+  {% if session.get('role') == 'admin' %}
+  <a href="{{ url_for('admin_panel') }}" class="btn btn-lfmis">
+    <i class="bi bi-plus-circle me-1"></i> Publish New Rate
+  </a>
+  {% endif %}
+</div>
+
+<!-- Filter Bar -->
+<form method="GET" action="{{ url_for('market_prices') }}" class="card-lfmis p-3 mb-4">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-5">
+      <label for="category_group" class="form-label fw-semibold small">Commodity Group</label>
+      <select class="form-select" id="category_group" name="category_group">
+        <option value="">All Commodity Groups</option>
+        {% for g in groups %}
+        <option value="{{ g }}" {% if filters.category_group == g %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-5">
+      <label for="market_name" class="form-label fw-semibold small">Market Center</label>
+      <select class="form-select" id="market_name" name="market_name">
+        <option value="">All Markets</option>
+        {% for m in markets %}
+        <option value="{{ m }}" {% if filters.market_name == m %}selected{% endif %}>{{ m }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button type="submit" class="btn btn-lfmis">Filter</button>
+    </div>
+  </div>
+</form>
+
+<!-- Prices Table -->
+<div class="card-lfmis p-4">
+  {% if prices %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Commodity</th>
+          <th>Group</th>
+          <th>Market Center</th>
+          <th>Min Price</th>
+          <th>Max Price</th>
+          <th>Modal Price</th>
+          <th>Trend</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for price in prices %}
+        <tr>
+          <td class="fw-bold">{{ price.commodity_name }}</td>
+          <td class="small text-muted">{{ price.category_group }}</td>
+          <td><span class="badge bg-light text-dark border">{{ price.market_name }}</span></td>
+          <td>₹{{ "%.0f"|format(price.min_price) }}</td>
+          <td>₹{{ "%.0f"|format(price.max_price) }}</td>
+          <td class="fw-bold text-lfmis-primary">₹{{ "%.0f"|format(price.modal_price) }} / {{ price.unit }}</td>
+          <td>
+            {% if price.trend == 'up' %}
+              <span class="trend-up">↑ Up</span>
+            {% elif price.trend == 'down' %}
+              <span class="trend-down">↓ Down</span>
+            {% else %}
+              <span class="trend-stable">→ Stable</span>
+            {% endif %}
+          </td>
+          <td class="small text-muted">{{ price.price_date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted mb-0">No market price records match your filter.</p>
+  {% endif %}
+</div>
+{% endblock %}

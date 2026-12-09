@@ -1,0 +1,232 @@
+:root {
+  --lfmis-primary: #2E7D32;
+  --lfmis-primary-dark: #1B5E20;
+  --lfmis-leaf: #4CAF50;
+  --lfmis-cream: #FAF8F1;
+  --lfmis-white: #FFFFFF;
+  --lfmis-charcoal: #1B261D;
+  --lfmis-amber: #F59E0B;
+  --lfmis-border: #E2E8E0;
+}
+
+body {
+  background-color: var(--lfmis-cream);
+  color: var(--lfmis-charcoal);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  padding-bottom: 76px;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+/* Rural Accessibility: 48px minimum touch targets */
+.btn,
+.form-control,
+.form-select,
+.nav-link {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-control,
+.form-select {
+  display: block;
+  font-size: 1rem;
+  border-color: var(--lfmis-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--lfmis-primary);
+  box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.2);
+}
+
+textarea.form-control {
+  min-height: 96px;
+}
+
+.btn-lfmis {
+  background-color: var(--lfmis-primary);
+  border-color: var(--lfmis-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.btn-lfmis:hover,
+.btn-lfmis:focus {
+  background-color: var(--lfmis-primary-dark);
+  border-color: var(--lfmis-primary-dark);
+  color: #FFFFFF;
+}
+
+.btn-outline-lfmis {
+  border: 2px solid var(--lfmis-primary);
+  color: var(--lfmis-primary);
+  font-weight: 600;
+  background-color: #FFFFFF;
+}
+
+.btn-outline-lfmis:hover {
+  background-color: var(--lfmis-primary);
+  color: #FFFFFF;
+}
+
+.bg-lfmis-primary {
+  background-color: var(--lfmis-primary) !important;
+}
+
+.text-lfmis-primary {
+  color: var(--lfmis-primary) !important;
+}
+
+.badge-harvest {
+  background-color: var(--lfmis-amber);
+  color: #1B261D;
+  font-weight: 600;
+}
+
+.lfmis-navbar {
+  background-color: var(--lfmis-primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.lfmis-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+}
+
+.lfmis-navbar .nav-link:hover,
+.lfmis-navbar .nav-link.active {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Hero Banner */
+.hero-banner {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: var(--lfmis-primary-dark);
+  color: #FFFFFF;
+  min-height: 320px;
+}
+
+.hero-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.hero-banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Cards */
+.card-lfmis {
+  background-color: var(--lfmis-white);
+  border: 1px solid var(--lfmis-border);
+  border-radius: 0.9rem;
+  box-shadow: 0 2px 8px rgba(27, 38, 29, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-lfmis:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(27, 38, 29, 0.08);
+}
+
+.category-card-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.product-card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: 0.9rem;
+  border-top-right-radius: 0.9rem;
+  background-color: #F3F6F1;
+}
+
+/* Role Selector Cards */
+.role-card {
+  cursor: pointer;
+  border: 2px solid var(--lfmis-border);
+  border-radius: 0.9rem;
+  padding: 1rem;
+  background-color: #FFFFFF;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.role-card.selected {
+  border-color: var(--lfmis-primary);
+  background-color: #EEF7EE;
+}
+
+/* Sticky Bottom Mobile Navigation */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--lfmis-border);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  justify-content: space-around;
+  padding: 0.25rem 0;
+}
+
+.mobile-bottom-nav a {
+  flex: 1;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #4A5B4E;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.mobile-bottom-nav a.active {
+  color: var(--lfmis-primary);
+}
+
+.mobile-bottom-nav i {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+/* Trend Badges */
+.trend-up {
+  color: #15803D;
+  font-weight: 700;
+}
+
+.trend-down {
+  color: #B91C1C;
+  font-weight: 700;
+}
+
+.trend-stable {
+  color: #B45309;
+  font-weight: 700;
+}

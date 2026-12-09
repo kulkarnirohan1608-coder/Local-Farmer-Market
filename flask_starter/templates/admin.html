@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel | Local Farmer Market Information System{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1"><i class="bi bi-shield-check text-lfmis-primary me-2"></i>APMC &amp; Marketplace Admin Panel</h1>
+  <p class="text-muted mb-0">Publish daily mandi rates, verify users, and moderate produce listings</p>
+</div>
+
+<!-- Publish New APMC Market Price -->
+<section class="card-lfmis p-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">Publish Daily APMC Market Rate</h2>
+  <form method="POST" action="{{ url_for('admin_panel') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label fw-semibold small">Commodity Name *</label>
+        <input type="text" class="form-control" name="commodity_name" placeholder="e.g. Paddy (Common)" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold small">Category Group *</label>
+        <select class="form-select" name="category_group">
+          {% for g in parent_group_images.keys() %}
+          <option value="{{ g }}">{{ g }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold small">Market Center *</label>
+        <input type="text" class="form-control" name="market_name" value="Haliyal APMC" required>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label fw-semibold small">Min ₹ *</label>
+        <input type="number" step="0.01" min="1" class="form-control" name="min_price" required>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label fw-semibold small">Max ₹ *</label>
+        <input type="number" step="0.01" min="1" class="form-control" name="max_price" required>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label fw-semibold small">Modal ₹ *</label>
+        <input type="number" step="0.01" min="1" class="form-control" name="modal_price" required>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label fw-semibold small">Unit</label>
+        <select class="form-select" name="unit">
+          <option value="Quintal">Quintal</option>
+          <option value="Kg">Kg</option>
+          <option value="Dozen">Dozen</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label fw-semibold small">Trend</label>
+        <select class="form-select" name="trend">
+          <option value="up">↑ Up</option>
+          <option value="stable" selected>→ Stable</option>
+          <option value="down">↓ Down</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2 d-grid align-items-end">
+        <button type="submit" class="btn btn-lfmis">Publish Rate</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<!-- Registered Users -->
+<section class="card-lfmis p-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">Registered Farmers &amp; Customers ({{ users|length }})</h2>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th>Mobile</th>
+          <th>Role</th>
+          <th>Village</th>
+          <th>Status</th>
+          <th class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td class="fw-semibold">{{ u.full_name }}</td>
+          <td>{{ u.phone }}</td>
+          <td><span class="badge bg-light text-dark border">{{ u.role|title }}</span></td>
+          <td>{{ u.village }}</td>
+          <td>
+            <span class="badge {% if u.is_verified %}bg-success{% else %}bg-danger{% endif %}">
+              {% if u.is_verified %}Verified{% else %}Suspended{% endif %}
+            </span>
+          </td>
+          <td class="text-end">
+            {% if u.id != session.get('user_id') %}
+            <form method="POST" action="{{ url_for('admin_toggle_user', user_id=u.id) }}" class="d-inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-sm {% if u.is_verified %}btn-outline-danger{% else %}btn-outline-success{% endif %}">
+                {% if u.is_verified %}Suspend{% else %}Verify{% endif %}
+              </button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Produce Moderation -->
+<section class="card-lfmis p-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">Produce Listings Moderation ({{ products|length }})</h2>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Product</th>
+          <th>Farmer</th>
+          <th>Price / Stock</th>
+          <th>Status</th>
+          <th class="text-end">Remove</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td>
+            <div class="fw-semibold">{{ p.product_name }}</div>
+            <div class="small text-muted">{{ p.category_name }} • {{ p.village }}</div>
+          </td>
+          <td>{{ p.farmer_name }}</td>
+          <td>₹{{ "%.2f"|format(p.price) }}/{{ p.unit }} ({{ p.quantity }})</td>
+          <td><span class="badge bg-secondary">{{ p.status }}</span></td>
+          <td class="text-end">
+            <form method="POST" action="{{ url_for('admin_delete_product', product_id=p.id) }}" class="d-inline" onsubmit="return confirm('Remove this product listing?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Recent Market Prices -->
+<section class="card-lfmis p-4">
+  <h2 class="h5 fw-bold mb-3">Published Market Prices</h2>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Commodity</th>
+          <th>Market</th>
+          <th>Modal Price</th>
+          <th>Date</th>
+          <th class="text-end">Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mp in prices %}
+        <tr>
+          <td class="fw-semibold">{{ mp.commodity_name }}</td>
+          <td>{{ mp.market_name }}</td>
+          <td>₹{{ "%.0f"|format(mp.modal_price) }} / {{ mp.unit }}</td>
+          <td class="small text-muted">{{ mp.price_date }}</td>
+          <td class="text-end">
+            <form method="POST" action="{{ url_for('admin_delete_price', price_id=mp.id) }}" class="d-inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

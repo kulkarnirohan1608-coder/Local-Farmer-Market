@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Buy Produce | Local Farmer Market Information System{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Fresh Farm Marketplace</h1>
+    <p class="text-muted mb-0">Direct from local farmers in Haliyal &amp; surrounding villages</p>
+  </div>
+  <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">
+    {{ products|length }} listing(s) found
+  </span>
+</div>
+
+<!-- Search & Multi-Filter Bar -->
+<form method="GET" action="{{ url_for('buy_products') }}" class="card-lfmis p-3 p-md-4 mb-4">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-4">
+      <label for="q" class="form-label fw-semibold small">Search Produce or Farmer</label>
+      <input type="text" class="form-control" id="q" name="q" value="{{ filters.q }}" placeholder="e.g. Mango, Paddy, Basavaraj...">
+    </div>
+    <div class="col-md-3">
+      <label for="category_id" class="form-label fw-semibold small">Category (56+ Items)</label>
+      <select class="form-select" id="category_id" name="category_id">
+        <option value="">All Categories</option>
+        {% set current_group = namespace(val='') %}
+        {% for cat in categories %}
+          {% if cat.parent_group != current_group.val %}
+            {% if current_group.val != '' %}</optgroup>{% endif %}
+            <optgroup label="{{ cat.parent_group }}">
+            {% set current_group.val = cat.parent_group %}
+          {% endif %}
+          <option value="{{ cat.id }}" {% if filters.category_id == (cat.id|string) %}selected{% endif %}>
+            {{ cat.name }}
+          </option>
+        {% endfor %}
+        {% if current_group.val != '' %}</optgroup>{% endif %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label for="village" class="form-label fw-semibold small">Village</label>
+      <select class="form-select" id="village" name="village">
+        <option value="">All Villages</option>
+        {% for v in villages %}
+        <option value="{{ v }}" {% if filters.village == v %}selected{% endif %}>{{ v }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-1">
+      <label for="min_price" class="form-label fw-semibold small">Min ₹</label>
+      <input type="number" step="1" min="0" class="form-control" id="min_price" name="min_price" value="{{ filters.min_price }}">
+    </div>
+    <div class="col-6 col-md-1">
+      <label for="max_price" class="form-label fw-semibold small">Max ₹</label>
+      <input type="number" step="1" min="0" class="form-control" id="max_price" name="max_price" value="{{ filters.max_price }}">
+    </div>
+    <div class="col-md-1 d-grid">
+      <button type="submit" class="btn btn-lfmis">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </div>
+  <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2">
+    <div class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="in_stock_toggle" name="in_stock" value="1"
+        {% if filters.in_stock != '0' %}checked{% endif %}
+        onchange="this.form.submit()">
+      <label class="form-check-label small fw-semibold" for="in_stock_toggle">In Stock Only</label>
+    </div>
+    {% if filters.q or filters.category_id or filters.group or filters.village or filters.min_price or filters.max_price %}
+    <a href="{{ url_for('buy_products') }}" class="btn btn-link btn-sm text-decoration-none text-danger">
+      <i class="bi bi-x-circle me-1"></i> Clear All Filters
+    </a>
+    {% endif %}
+  </div>
+</form>
+
+<!-- Product Grid -->
+{% if products %}
+<div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+  {% for p in products %}
+  <div class="col">
+    <div class="card-lfmis h-100 d-flex flex-column">
+      <img src="{{ product_image_url(p.image_path) }}" alt="{{ p.product_name }}" class="product-card-img">
+      <div class="p-3 d-flex flex-column flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+          <span class="badge bg-success-subtle text-success border border-success-subtle">{{ p.category_name }}</span>
+          <span class="badge bg-light text-dark border"><i class="bi bi-geo-alt-fill text-danger"></i> {{ p.village }}</span>
+        </div>
+        <h2 class="h5 fw-bold mb-1">{{ p.product_name }}</h2>
+        <p class="small text-muted mb-2">Farmer: <strong>{{ p.farmer_name }}</strong></p>
+        <p class="small text-secondary mb-3">{{ p.description or 'Freshly harvested local produce.' }}</p>
+
+        <div class="mt-auto">
+          <div class="d-flex justify-content-between align-items-baseline border-top pt-2 mb-3">
+            <div>
+              <span class="fs-4 fw-bold text-lfmis-primary">₹{{ "%.2f"|format(p.price) }}</span>
+              <span class="text-muted small">/ {{ p.unit }}</span>
+            </div>
+            <span class="badge {% if p.quantity > 0 and p.status == 'available' %}bg-success{% else %}bg-secondary{% endif %}">
+              {% if p.quantity > 0 and p.status == 'available' %}
+                Stock: {{ p.quantity }} {{ p.unit }}
+              {% else %}
+                Out of Stock
+              {% endif %}
+            </span>
+          </div>
+
+          <div class="row g-2 mb-2">
+            <div class="col-6 d-grid">
+              <a href="tel:+91{{ p.contact_number }}" class="btn btn-lfmis btn-sm">
+                <i class="bi bi-telephone-fill me-1"></i> Call
+              </a>
+            </div>
+            <div class="col-6 d-grid">
+              <a href="https://wa.me/91{{ p.contact_number }}?text={{ ('Hello ' ~ p.farmer_name ~ ', I am interested in your ' ~ p.product_name ~ ' listed on LFMIS.')|urlencode }}" target="_blank" rel="noopener" class="btn btn-outline-success btn-sm">
+                <i class="bi bi-whatsapp me-1"></i> WhatsApp
+              </a>
+            </div>
+          </div>
+
+          {% if p.quantity > 0 and p.status == 'available' %}
+          <div class="d-grid">
+            {% if session.get('user_id') %}
+            <button type="button" class="btn btn-warning fw-semibold btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal{{ p.id }}">
+              <i class="bi bi-bag-check-fill me-1"></i> Order / Reserve (Demo Pay)
+            </button>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-outline-lfmis btn-sm">
+              Login to Reserve / Demo Pay
+            </a>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Pay / Reservation Modal -->
+  {% if session.get('user_id') and p.quantity > 0 and p.status == 'available' %}
+  <div class="modal fade" id="orderModal{{ p.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form method="POST" action="{{ url_for('demo_pay_order', product_id=p.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="modal-header bg-lfmis-primary text-white">
+            <h5 class="modal-title fw-bold">Reserve {{ p.product_name }}</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-muted mb-3">
+              Farmer: <strong>{{ p.farmer_name }}</strong> ({{ p.village }}) • Price: <strong>₹{{ "%.2f"|format(p.price) }}/{{ p.unit }}</strong>
+            </p>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Quantity ({{ p.unit }}) — Max {{ p.quantity }}</label>
+              <input type="number" step="0.5" min="0.5" max="{{ p.quantity }}" value="1"
+                     class="form-control" name="quantity_ordered" required
+                     oninput="updateOrderTotal(this, {{ p.price }}, 'totalDisplay{{ p.id }}')">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Delivery Mode</label>
+              <select class="form-select" name="delivery_mode">
+                <option value="farm_pickup">Farm / Village Pickup</option>
+                <option value="local_delivery">Local Delivery (Coordinate with Farmer)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Demo Payment Method</label>
+              <select class="form-select" name="payment_method">
+                <option value="upi_demo">UPI Demo</option>
+                <option value="cash_on_pickup">Cash on Farm Pickup</option>
+                <option value="card_demo">Card Demo</option>
+              </select>
+            </div>
+            <div class="alert alert-success d-flex justify-content-between align-items-center mb-0">
+              <span class="fw-semibold">Estimated Total:</span>
+              <span class="fs-4 fw-bold" id="totalDisplay{{ p.id }}">₹{{ "%.2f"|format(p.price) }}</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-lfmis fw-bold">Confirm Reservation</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% else %}
+<div class="card-lfmis p-5 text-center">
+  <i class="bi bi-basket2 fs-1 text-muted mb-2"></i>
+  <h2 class="h5 fw-bold">No matching produce found</h2>
+  <p class="text-muted mb-3">Try clearing filters or searching another village or category.</p>
+  <a href="{{ url_for('buy_products') }}" class="btn btn-lfmis">Reset Filters</a>
+</div>
+{% endif %}
+{% endblock %}

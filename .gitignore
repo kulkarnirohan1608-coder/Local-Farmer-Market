@@ -1,0 +1,34 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+flask_starter/venv/
+flask_starter/.venv/
+
+# Python caches & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+flask_starter/.env
+*.pem
+*.key
+
+# Runtime uploaded product images
+flask_starter/static/uploads/products/*
+!flask_starter/static/uploads/products/.gitkeep
+
+# Vercel local build artifacts
+.vercel/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} - {{ title }} | LFMIS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card-lfmis p-5 text-center">
+      <div class="display-3 fw-bold text-lfmis-primary mb-2">{{ code }}</div>
+      <h1 class="h4 fw-bold mb-3">{{ title }}</h1>
+      <p class="text-muted mb-4">{{ message }}</p>
+      <a href="{{ url_for('home') }}" class="btn btn-lfmis px-4">
+        <i class="bi bi-house-door me-2"></i> Return Home
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,271 @@
+{
+  "total_categories": 62,
+  "groups": {
+    "Grains & Cereals": [
+      {
+        "name": "Paddy / Raw Rice (Bhatta)",
+        "unit": "quintal"
+      },
+      {
+        "name": "Sona Masoori Rice",
+        "unit": "kg"
+      },
+      {
+        "name": "Basmati Rice",
+        "unit": "kg"
+      },
+      {
+        "name": "Red Matta / Parboiled Rice",
+        "unit": "kg"
+      },
+      {
+        "name": "Jowar (Sorghum)",
+        "unit": "quintal"
+      },
+      {
+        "name": "Ragi (Finger Millet)",
+        "unit": "kg"
+      },
+      {
+        "name": "Bajra (Pearl Millet)",
+        "unit": "kg"
+      },
+      {
+        "name": "Maize (Sweet & Feed Corn)",
+        "unit": "quintal"
+      },
+      {
+        "name": "Wheat (Sharbati / Local)",
+        "unit": "quintal"
+      },
+      {
+        "name": "Foxtail Millet (Navane)",
+        "unit": "kg"
+      }
+    ],
+    "Fresh Vegetables": [
+      {
+        "name": "Tomato (Hybrid & Desi)",
+        "unit": "kg"
+      },
+      {
+        "name": "Onion (Red & White)",
+        "unit": "kg"
+      },
+      {
+        "name": "Potato",
+        "unit": "kg"
+      },
+      {
+        "name": "Brinjal (Eggplant)",
+        "unit": "kg"
+      },
+      {
+        "name": "Okra (Lady Finger / Bendekai)",
+        "unit": "kg"
+      },
+      {
+        "name": "Green Chilli",
+        "unit": "kg"
+      },
+      {
+        "name": "Cabbage",
+        "unit": "kg"
+      },
+      {
+        "name": "Cauliflower",
+        "unit": "piece"
+      },
+      {
+        "name": "Carrot",
+        "unit": "kg"
+      },
+      {
+        "name": "Beans (French & Cluster)",
+        "unit": "kg"
+      },
+      {
+        "name": "Bitter Gourd (Hagalakai)",
+        "unit": "kg"
+      },
+      {
+        "name": "Ridge Gourd & Bottle Gourd",
+        "unit": "kg"
+      },
+      {
+        "name": "Leafy Greens (Spinach, Coriander, Methi)",
+        "unit": "bunch"
+      }
+    ],
+    "Fresh Fruits": [
+      {
+        "name": "Mango (Alphonso, Totapuri, Mallika)",
+        "unit": "dozen"
+      },
+      {
+        "name": "Banana (Yelakki & Robusta)",
+        "unit": "dozen"
+      },
+      {
+        "name": "Papaya",
+        "unit": "kg"
+      },
+      {
+        "name": "Guava",
+        "unit": "kg"
+      },
+      {
+        "name": "Pomegranate",
+        "unit": "kg"
+      },
+      {
+        "name": "Watermelon",
+        "unit": "kg"
+      },
+      {
+        "name": "Sapota (Chikoo)",
+        "unit": "kg"
+      },
+      {
+        "name": "Pineapple",
+        "unit": "piece"
+      },
+      {
+        "name": "Custard Apple (Sitaphal)",
+        "unit": "kg"
+      },
+      {
+        "name": "Jackfruit (Halasu)",
+        "unit": "piece"
+      }
+    ],
+    "Flowers & Garlands": [
+      {
+        "name": "Marigold (Orange & Yellow)",
+        "unit": "kg"
+      },
+      {
+        "name": "Jasmine (Mallige / Kakada)",
+        "unit": "kg"
+      },
+      {
+        "name": "Rose (Desi & Button)",
+        "unit": "kg"
+      },
+      {
+        "name": "Chrysanthemum (Sevanthi)",
+        "unit": "kg"
+      },
+      {
+        "name": "Tuberose (Sugandharaja)",
+        "unit": "kg"
+      },
+      {
+        "name": "Lotus & Pooja Flowers",
+        "unit": "bunch"
+      }
+    ],
+    "Dry Fruits & Nuts": [
+      {
+        "name": "Cashew Nuts (Whole & Split)",
+        "unit": "kg"
+      },
+      {
+        "name": "Almonds (Badam)",
+        "unit": "kg"
+      },
+      {
+        "name": "Raisins (Dry Grapes / Kishmish)",
+        "unit": "kg"
+      },
+      {
+        "name": "Dry Figs (Anjeer)",
+        "unit": "kg"
+      },
+      {
+        "name": "Walnuts (Akhrot)",
+        "unit": "kg"
+      },
+      {
+        "name": "Pistachios",
+        "unit": "kg"
+      },
+      {
+        "name": "Groundnuts / Peanuts (Raw & Roasted)",
+        "unit": "kg"
+      }
+    ],
+    "Spices & Condiments": [
+      {
+        "name": "Byadagi Red Chilli (Dry)",
+        "unit": "kg"
+      },
+      {
+        "name": "Turmeric Fingers & Powder",
+        "unit": "kg"
+      },
+      {
+        "name": "Black Pepper",
+        "unit": "kg"
+      },
+      {
+        "name": "Cardamom (Elaichi)",
+        "unit": "kg"
+      },
+      {
+        "name": "Ginger (Fresh)",
+        "unit": "kg"
+      },
+      {
+        "name": "Garlic",
+        "unit": "kg"
+      }
+    ],
+    "Pulses & Legumes": [
+      {
+        "name": "Toor Dal (Pigeon Pea)",
+        "unit": "kg"
+      },
+      {
+        "name": "Green Gram (Moong)",
+        "unit": "kg"
+      },
+      {
+        "name": "Black Gram (Urad)",
+        "unit": "kg"
+      },
+      {
+        "name": "Bengal Gram (Chana)",
+        "unit": "kg"
+      }
+    ],
+    "Farm Dairy, Honey & Jaggery": [
+      {
+        "name": "Organic Jaggery (Bella - Block & Powder)",
+        "unit": "kg"
+      },
+      {
+        "name": "Wild Forest & Multiflora Honey",
+        "unit": "kg"
+      },
+      {
+        "name": "Pure Cow & Buffalo Ghee",
+        "unit": "liter"
+      },
+      {
+        "name": "Fresh Farm Milk & Curd",
+        "unit": "liter"
+      }
+    ],
+    "Seeds, Saplings & Organic Inputs": [
+      {
+        "name": "Fruit & Vegetable Saplings",
+        "unit": "piece"
+      },
+      {
+        "name": "Vermicompost & Organic Manure",
+        "unit": "quintal"
+      }
+    ]
+  }
+}

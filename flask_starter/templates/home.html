@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Home | Local Farmer Market Information System{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<section class="hero-banner p-4 p-md-5 mb-5 shadow-sm">
+  <img src="{{ url_for('static', filename='images/hero-farm.jpg') }}" alt="Fresh local farm harvest in Haliyal" class="hero-banner-img">
+  <div class="hero-banner-content col-lg-8 py-3">
+    <span class="badge badge-harvest mb-3 px-3 py-2 rounded-pill">
+      <i class="bi bi-check-circle-fill me-1"></i> Zero Middleman Commission • Haliyal &amp; Uttara Kannada
+    </span>
+    <h1 class="display-5 fw-bold mb-3">Fresh Harvest Directly From Local Farmers</h1>
+    <p class="lead mb-4 text-white-50">
+      Connect directly with verified smallholder farmers across Haliyal, Dandeli, Yellapur, and Dharwad. Check live APMC mandi prices, call or WhatsApp farmers in one tap, and reserve fresh produce.
+    </p>
+    <div class="d-flex flex-wrap gap-3">
+      <a href="{{ url_for('buy_products') }}" class="btn btn-warning btn-lg fw-bold px-4">
+        <i class="bi bi-basket2-fill me-2"></i> Browse Fresh Produce
+      </a>
+      {% if session.get('role') == 'farmer' %}
+      <a href="{{ url_for('sell_product') }}" class="btn btn-light btn-lg fw-bold px-4 text-lfmis-primary">
+        <i class="bi bi-camera-fill me-2"></i> List Your Harvest
+      </a>
+      {% elif not session.get('user_id') %}
+      <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg fw-semibold px-4">
+        <i class="bi bi-person-plus me-2"></i> Register as Farmer / Buyer
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Quick Category Grid (9 Parent Groups) -->
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="h4 fw-bold mb-0">Explore Agricultural Categories</h2>
+      <p class="text-muted small mb-0">56+ local produce categories across 9 groups</p>
+    </div>
+    <a href="{{ url_for('buy_products') }}" class="btn btn-outline-lfmis btn-sm px-3">View All</a>
+  </div>
+  <div class="row g-3 row-cols-2 row-cols-sm-3 row-cols-lg-5">
+    {% for group_name, img_path in parent_group_images.items() %}
+    <div class="col">
+      <a href="{{ url_for('buy_products', group=group_name) }}" class="text-decoration-none text-dark">
+        <div class="card-lfmis p-3 text-center h-100 d-flex flex-column align-items-center justify-content-center">
+          <img src="{{ url_for('static', filename=img_path) }}" alt="{{ group_name }}" class="category-card-img mb-2">
+          <span class="fw-semibold small">{{ group_name }}</span>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Today's Top Mandi Rates Ticker -->
+<section class="mb-5">
+  <div class="card-lfmis p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+      <div>
+        <h2 class="h4 fw-bold mb-0"><i class="bi bi-graph-up-arrow text-lfmis-primary me-2"></i>Today's Local APMC Mandi Rates</h2>
+        <p class="text-muted small mb-0">Benchmark modal prices across nearby markets</p>
+      </div>
+      <a href="{{ url_for('market_prices') }}" class="btn btn-lfmis btn-sm px-3">Full Price Board</a>
+    </div>
+    {% if latest_prices %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Commodity</th>
+            <th>Market</th>
+            <th>Min – Max (₹)</th>
+            <th>Modal Price</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for price in latest_prices %}
+          <tr>
+            <td class="fw-semibold">{{ price.commodity_name }}</td>
+            <td><span class="badge bg-light text-dark border">{{ price.market_name }}</span></td>
+            <td>₹{{ "%.0f"|format(price.min_price) }} – ₹{{ "%.0f"|format(price.max_price) }} / {{ price.unit }}</td>
+            <td class="fw-bold text-lfmis-primary">₹{{ "%.0f"|format(price.modal_price) }}</td>
+            <td>
+              {% if price.trend == 'up' %}
+                <span class="trend-up"><i class="bi bi-arrow-up-circle-fill"></i> Up</span>
+              {% elif price.trend == 'down' %}
+                <span class="trend-down"><i class="bi bi-arrow-down-circle-fill"></i> Down</span>
+              {% else %}
+                <span class="trend-stable"><i class="bi bi-dash-circle-fill"></i> Stable</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">No market rates published yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Live Featured Produce -->
+<section>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="h4 fw-bold mb-0">Freshly Listed Produce</h2>
+      <p class="text-muted small mb-0">Available now for direct pickup or local contact</p>
+    </div>
+    <a href="{{ url_for('buy_products') }}" class="btn btn-outline-lfmis btn-sm px-3">See Marketplace</a>
+  </div>
+  {% if featured_products %}
+  <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-4">
+    {% for product in featured_products %}
+    <div class="col">
+      <div class="card-lfmis h-100 d-flex flex-column">
+        <img src="{{ product_image_url(product.image_path) }}" alt="{{ product.product_name }}" class="product-card-img">
+        <div class="p-3 d-flex flex-column flex-grow-1">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+            <span class="badge bg-success-subtle text-success border border-success-subtle small">{{ product.category_name }}</span>
+            <span class="badge bg-light text-dark border small"><i class="bi bi-geo-alt"></i> {{ product.village }}</span>
+          </div>
+          <h3 class="h6 fw-bold mt-2 mb-1">{{ product.product_name }}</h3>
+          <p class="text-muted small mb-2">By {{ product.farmer_name }}</p>
+          <div class="mt-auto">
+            <div class="d-flex justify-content-between align-items-baseline mb-2">
+              <span class="fs-5 fw-bold text-lfmis-primary">₹{{ "%.2f"|format(product.price) }} <small class="text-muted fs-6 fw-normal">/ {{ product.unit }}</small></span>
+              <span class="small text-muted">Stock: {{ product.quantity }} {{ product.unit }}</span>
+            </div>
+            <div class="d-grid gap-2">
+              <a href="tel:+91{{ product.contact_number }}" class="btn btn-lfmis btn-sm">
+                <i class="bi bi-telephone-fill me-1"></i> Call Farmer
+              </a>
+              <a href="{{ url_for('buy_products', q=product.product_name) }}" class="btn btn-outline-lfmis btn-sm">
+                View &amp; Reserve
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card-lfmis p-4 text-center text-muted">
+    No produce listings available right now. Check back soon!
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

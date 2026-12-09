@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Account Settings | Local Farmer Market Information System{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card-lfmis p-4">
+      <h1 class="h4 fw-bold mb-3"><i class="bi bi-person-gear text-lfmis-primary me-2"></i>Profile &amp; Preferences</h1>
+      <form method="POST" action="{{ url_for('settings') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="update_profile">
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="full_name" class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="full_name" name="full_name" value="{{ user.full_name }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Registered Mobile</label>
+            <input type="text" class="form-control" value="{{ user.phone }}" disabled>
+          </div>
+          <div class="col-md-6">
+            <label for="village" class="form-label fw-semibold">Village / Town</label>
+            <input type="text" class="form-control" id="village" name="village" value="{{ user.village }}" list="villageOptions" required>
+            <datalist id="villageOptions">
+              {% for v in local_villages %}
+              <option value="{{ v }}">
+              {% endfor %}
+            </datalist>
+          </div>
+          <div class="col-md-6">
+            <label for="district" class="form-label fw-semibold">District</label>
+            <input type="text" class="form-control" id="district" name="district" value="{{ user.district }}">
+          </div>
+          <div class="col-md-6">
+            <label for="upi_id" class="form-label fw-semibold">UPI ID</label>
+            <input type="text" class="form-control" id="upi_id" name="upi_id" value="{{ user.upi_id or '' }}" placeholder="e.g. name@upi">
+          </div>
+          <div class="col-md-6">
+            <label for="language_pref" class="form-label fw-semibold">Preferred Language</label>
+            <select class="form-select" id="language_pref" name="language_pref">
+              <option value="en" {% if user.language_pref == 'en' %}selected{% endif %}>English</option>
+              <option value="kn" {% if user.language_pref == 'kn' %}selected{% endif %}>ಕನ್ನಡ (Kannada)</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-4">
+          <button type="submit" class="btn btn-lfmis px-4">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-lfmis p-4">
+      <h2 class="h4 fw-bold mb-3"><i class="bi bi-shield-lock text-lfmis-primary me-2"></i>Change Password</h2>
+      <form method="POST" action="{{ url_for('settings') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="change_password">
+
+        <div class="mb-3">
+          <label for="current_password" class="form-label fw-semibold">Current Password</label>
+          <input type="password" class="form-control" id="current_password" name="current_password" required>
+        </div>
+        <div class="mb-3">
+          <label for="new_password" class="form-label fw-semibold">New Password (min 6 chars)</label>
+          <input type="password" class="form-control" id="new_password" name="new_password" minlength="6" required>
+        </div>
+        <div class="mb-3">
+          <label for="confirm_password" class="form-label fw-semibold">Confirm New Password</label>
+          <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="6" required>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-outline-lfmis">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
